@@ -4,10 +4,15 @@ const cors = require("cors")
 
 const app = express()
 
+app.set("trust proxy", 1)
 app.use(express.json())
 app.use(cookieParser())
 app.use(cors({
-    origin: ["http://localhost:5173", process.env.FRONTEND_URL],
+    origin: [
+        "http://localhost:5173",
+        "https://interview-ai-1-15id.onrender.com",
+        process.env.FRONTEND_URL
+    ].filter(Boolean),
     credentials: true
 }))
 
@@ -15,11 +20,8 @@ app.use(cors({
 const authRouter = require("./routes/auth.routes")
 const interviewRouter = require("./routes/interview.routes")
 
-
 /* using all the routes here */
 app.use("/api/auth", authRouter)
 app.use("/api/interview", interviewRouter)
-
-
 
 module.exports = app
